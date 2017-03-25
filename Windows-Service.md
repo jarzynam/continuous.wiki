@@ -1,0 +1,1 @@
+This package provides methods for managing windows services. 
