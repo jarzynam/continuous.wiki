@@ -1,8 +1,8 @@
 # Continuous 
 
 Continuous is set of useful nuget packages making managing some parts of Windows easier from c# code. For know almost thone are packages for managing:
-* Windows Services
-* Users and User's local groups
+* [Windows Service](https://github.com/jarzynam/continuous/wiki/Windows-Service)
+* [Users and User's local groups](https://github.com/jarzynam/continuous/wiki/User)
 
 ## Prerequisites
  
