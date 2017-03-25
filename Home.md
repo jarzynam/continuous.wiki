@@ -1,8 +1,6 @@
 # Continuous 
 
-Continuous is set of useful nuget packages making managing some parts of Windows easier from c# code. 
-For know almost done are libraries for managing: 
-
+Continuous is set of useful nuget packages making managing some parts of Windows easier from c# code. For know almost thone are packages for managing:
 * Windows Services
 * Users and User's local groups
 
@@ -14,5 +12,19 @@ For know almost done are libraries for managing:
 
 ## How to start
 
-The main Nuget package is _Continuous.Management_ - it contains all common functionality for the rest of continuous packages and the factory for creating instances of all downloaded _continuous _packages. Don't bother to download it separately - it will be installed by the way.
+The main Nuget package is _Continuous.Management_ - it contains all common functionality for the rest of continuous packages. Don't bother to download it separately - it will be installed and extended by the way.
+
+For you, important is _ContinouosManagementFactory_ class for creating core instances for all related packages. 
+Creating new instance of the factory: 
+
+`var factory = new ContinuousManagementFactory();`
+
+If you have installed _Continuous.WindowsService_ nuget package, you can create shell instance for managing windows services:
+
+`var shell = _factory.WindowsServiceShell();`
+
+If you have installed _Continuous.User_ nuget package, you can create shells for managing users and local user groups: 
+
+    var localGroupShell= _factory.LocalUserGroup();
+    var userShell = _factory.UserShell();
 
