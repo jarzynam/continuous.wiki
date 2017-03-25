@@ -1,0 +1,1 @@
+This package provides functionality for managing user's accounts and user's local groups in basic scenarios. 
