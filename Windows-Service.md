@@ -44,9 +44,33 @@ uninstall process even if is running:
 if you provide wrong `serviceName` the `RuntimeException` will occur. 
 
 # Start service
+start not-running service:
+
+     _shell.Start(serviceName);
+
+returns `true` if service was successfully started. If you try start already running service, method will return `false` as a result.
+
+If service was not found, the `InvalidOperationException` will occur
 
 # Stop service
+stop running service:
+
+    _shell.Stop(serviceName);
+
+returns `true` if service was successfully started. It you try stop already stopped service, method will return `false`
+
+If service was not found, the `InvalidOperationException' will occur
 
 # Change service user
+Change user on which account service is currently running: 
+
+    _shell.ChangeUser(serviceName, "name", "password", "domain");
+
+You can leave `domain` empty to provide local domain.
 
 # Get service status 
+get service current status:
+ 
+    _shell.GetStatus(serviceName);
+
+If service was not found, the `InvalidOperationException' will occur
