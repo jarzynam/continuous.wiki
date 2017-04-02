@@ -59,7 +59,7 @@ stop running service:
 
 returns `true` if service was successfully started. It you try stop already stopped service, method will return `false`
 
-If service was not found, the `InvalidOperationException' will occur
+If service was not found, the `InvalidOperationException` will occur
 
 # Change service user
 Change user on which account service is currently running: 
@@ -73,4 +73,4 @@ get service current status:
  
     _shell.GetStatus(serviceName);
 
-If service was not found, the `InvalidOperationException' will occur
+If service was not found, the `InvalidOperationException` will occur
