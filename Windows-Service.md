@@ -64,7 +64,7 @@ If service was not found, the `InvalidOperationException' will occur
 # Change service user
 Change user on which account service is currently running: 
 
-    _shell.ChangeUser(serviceName, "name", "password", "domain");
+    _shell.ChangeUser("serviceName", "userName", "userPassword", "userDomain");
 
 You can leave `domain` empty to provide local domain.
 
