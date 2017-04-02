@@ -1,7 +1,7 @@
 This package provides methods for managing windows services. 
 
 # How to start
-See also [ContinuousManagementFactory wiki](https://github.com/jarzynam/continuous/wiki)
+Before you start see also [ContinuousManagementFactory](https://github.com/jarzynam/continuous/wiki) documentation.
 Create shell instance: 
     
     var factory = new ContinuousManagementFactory();
