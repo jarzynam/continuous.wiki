@@ -41,10 +41,43 @@ Get existing user:
 If you try get non-existing user the `InvalidOperationException` will occur.
 
 # Create local user group
+Create new local group:
+
+    _groupShell.Create(groupName, groupDescription);
+
+If you try add group with already existing name, the `InvalidOperationException` will occur.
 
 # Remove local user group
+Remove existing group: 
+
+    _groupShell.Remove(groupName);
+
+If you try remove non-existing group, the `InvalidOperationException` will occur
 
 # Get local user group 
+Get existing group: 
+
+    var group = _groupShell.Get(groupName);
+
+With this method you can get group `group.Name`, `group.Description` and all user names who are assigned to this group as `group.Members`
 
 # Assign user to local user group
+assign list of users to existing user: 
+    
+    var groupName = "testGroup";
+    var users = new List<string> { "User1" };
+    
+    _groupShell.AssignUsers(groupName, users);
 
+If you try assign empty or `null` user's listor provide invalid `groupName`, the `InvalidOperationException` will occur.
+
+# Remove users from local group
+remove assigned users from existing group: 
+
+    var groupName = "testGroup";
+    var users = new List<string> { "User1" };
+    
+    _groupShell.RemoveUsers(groupName, users);
+
+
+If you try remove empty or `null` user's list or provide invalid `groupName`, the `InvalidOperationException` will occur.
