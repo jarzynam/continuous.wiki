@@ -35,7 +35,24 @@ Install service by providing full service-options class:
     
     _shell.Install(configuration);
 
-In the simplest usage of installing service with custom configuration you must provide at least `Name`, `DisplayName` and `Path`
+In the simplest usage of installing service with custom configuration you must provide at least `Name`, `DisplayName` and `Path`.
+Possible options:
+
+| Parameter            | Description               |
+| :------------------  |:-----------------------------------------------------------------|
+| Name                 | Name of the service to install                                   |
+| DisplayName          | Display name of the service                                      |
+| Path                 | Fully qualified path to the service binary file                  |
+| AccountName          | Account name under which the service runs                        |
+| AccountDomain        | Account domain. Local domain as default                          |
+| AccountPassword      | Account password                                                 |
+| DriverName           | Driver object name for kernel and system-level drivers           |
+| Type                 | Type of process which will be invoking this service. OwnProcess as default |
+| ErrorControl         | Severity of the error if the Create method fails to start.       |
+| StartMode            | Start mode of the Windows base service. Auto as default          |
+| InteractWithDesktop  | If true, the service can create or communicate with windows on the desktop. False as default      |
+
+
 # Uninstall service
 uninstall process even if is running: 
 
