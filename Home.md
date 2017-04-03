@@ -7,8 +7,7 @@ Continuous is set of useful nuget packages making managing some parts of Windows
 ## Prerequisites
  
 1. Make sure you have powershell 2.0 on your machine
-2. You must set powershell execution policy at least to remote-signed. It is necessary to run embedded scripts.
-3. Invoking some methods, like creating windows service required special permissions from your account. So please not be surprised if some permission-exceptions will occur and make sure your account have all the necessary rights. For local debugging session running your visual studio with administrative rights will be enough. 
+2. Invoking some methods, like creating windows service required special permissions from your account. So please not be surprised if some permission-exceptions will occur and make sure your account have all the necessary rights. For local debugging session running your visual studio with administrative rights will be enough. 
 
 ## How to start
 
