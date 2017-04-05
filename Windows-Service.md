@@ -52,7 +52,7 @@ Possible `WindowsServiceConfiguration` properties:
 | StartMode            | Start mode of the Windows base service. Auto as default          |
 | InteractWithDesktop  | If true, the service can create or communicate with windows on the desktop. False as default      |
 
-If service with provided `serviceName` is not existing or new `Path` not contains any file the `ArgumentException` will occur.
+If `Path` not contains any file the `ArgumentException` will occur.
 
 # Update service
 Update existing service: 
