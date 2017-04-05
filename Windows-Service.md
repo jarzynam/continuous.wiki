@@ -11,7 +11,7 @@ Create shell instance:
 # Get service 
 Get comprehensive information about service:
     
-    WindowsServiceInfoservice = _shell.Get(serviceName);
+    WindowsServiceInfo service = _shell.Get(serviceName);
 
 where `serviceName` is windows service name (not display name). It will return `null` if service not found. 
 
