@@ -11,9 +11,14 @@ Create shell instance:
 # Get service 
 Get comprehensive information about service:
     
-    var service = _shell.Get(serviceName);
+    WindowsServiceInfoservice = _shell.Get(serviceName);
 
 where `serviceName` is windows service name (not display name). It will return `null` if service not found. 
+
+# Get all services
+Get list of all available windows services: 
+
+    List<WindowsServiceInfo> services = _shell.GetAll();
  
 # Install service 
 ## simple
