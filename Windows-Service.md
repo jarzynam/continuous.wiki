@@ -36,7 +36,7 @@ Install service by providing full service-options class:
     _shell.Install(configuration);
 
 In the simplest usage of installing service with custom configuration you must provide at least `Name`, `DisplayName` and `Path`.
-Possible options:
+Possible `WindowsServiceConfiguration` properties:
 
 | Parameter            | Description               |
 | :------------------  |:-----------------------------------------------------------------|
@@ -52,6 +52,40 @@ Possible options:
 | StartMode            | Start mode of the Windows base service. Auto as default          |
 | InteractWithDesktop  | If true, the service can create or communicate with windows on the desktop. False as default      |
 
+If service with provided `serviceName` is not existing or new `Path` not contains any file the `ArgumentException` will occur.
+
+# Update service
+Update existing service: 
+
+    var serviceName = "testService"; 
+    var configuration = new WindowsServiceConfigurationForUpdate
+    {          
+        DisplayName = "changed display name",
+        Type = WindowsServiceType.ShareProcess,
+        ErrorControl = WindowsServiceErrorControl.Severe,
+        InteractWithDesktop = true,
+        StartMode = WindowsServiceStartMode.Disabled
+    };
+
+    _shell.Update(serviceName, configuration);
+
+All fields from `WindowsServiceConfigurationForUpdate` with assigned value will be updated. Leave `null` if you do not want to update field.
+
+Possible `WindowsServiceConfigurationForUpdate` properties:
+
+
+| Parameter            | Description               |
+| :------------------  |:-----------------------------------------------------------------|
+| DisplayName          | Display name of the service                                      |
+| Path                 | Fully qualified path to the service binary file                  |
+| Type                 | Type of process which will be invoking this service. OwnProcess as default |
+| ErrorControl         | Severity of the error if the Create method fails to start.       |
+| StartMode            | Start mode of the Windows base service. Auto as default          |
+| InteractWithDesktop  | If true, the service can create or communicate with windows on the desktop. False as default      |
+
+It is not possible to update account (user) with this method. To update account, use `_shell.ChangeAccount` method.
+
+If service with provided `serviceName` is not existing or new `Path` not contains any file the `ArgumentException` will occur.
 
 # Uninstall service
 uninstall process even if is running: 
@@ -67,7 +101,7 @@ start not-running service:
 
 returns `true` if service was successfully started. If you try start already running service, method will return `false` as a result.
 
-If service was not found, the `InvalidOperationException` will occur
+If service is not existing, the `InvalidOperationException` will occur.
 
 # Stop service
 stop running service:
@@ -76,18 +110,18 @@ stop running service:
 
 returns `true` if service was successfully started. It you try stop already stopped service, method will return `false`
 
-If service was not found, the `InvalidOperationException` will occur
+If service is not existing, the `InvalidOperationException` will occur.
 
-# Change service user
-Change user on which account service is currently running: 
+# Change service account
+Change account on which service is currently running: 
 
-    _shell.ChangeUser("serviceName", "userName", "userPassword", "userDomain");
+    _shell.ChangeAccount("serviceName", "accountName", "accountPassword", "accountDomain");
 
-You can leave `domain` empty to provide local domain.
+You can leave `domain` property empty or '.' to provide local domain.
 
 # Get service status 
 get service current status:
  
     _shell.GetStatus(serviceName);
 
-If service was not found, the `InvalidOperationException` will occur
+If service is not existing, the `InvalidOperationException` will occur
