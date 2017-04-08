@@ -26,7 +26,7 @@ Install service by providing only name and path to service file:
     
     _shell.Install(serviceName, servicePath);
 
-`servicePath `is full path to service executable file, like `"C:\Test\bin\WindowsServcie.exe"`
+`servicePath `is full path to service executable file, like `"C:\Test\bin\WindowsServcie.exe"` If you provide wrong `Path` the `FileNotFoundException` will occur.
 
 ## advanced
 Install service by providing full service-options class: 
@@ -57,7 +57,7 @@ Possible `WindowsServiceConfiguration` properties:
 | StartMode            | Start mode of the Windows base service. Auto as default          |
 | InteractWithDesktop  | If true, the service can create or communicate with windows on the desktop. False as default      |
 
-If `Path` not contains any file the `ArgumentException` will occur.
+If `Path` not contains any file the `FileNotFoundException` will occur.
 
 # Update service
 Update existing service: 
@@ -90,7 +90,8 @@ Possible `WindowsServiceConfigurationForUpdate` properties:
 
 It is not possible to update account (user) with this method. To update account, use `_shell.ChangeAccount` method.
 
-If service with provided `serviceName` is not existing or new `Path` not contains any file the `ArgumentException` will occur.
+If service with provided `serviceName` is not existing the `ArgumentException` will occur.
+If `Path` not contains any file the `FileNotFoundException` will occur.
 
 # Uninstall service
 uninstall process even if is running: 
