@@ -57,7 +57,7 @@ Possible `WindowsServiceConfiguration` properties:
 | StartMode            | Start mode of the Windows base service. Auto as default          |
 | InteractWithDesktop  | If true, the service can create or communicate with windows on the desktop. False as default      |
 
-If `Path` not contains any file the `FileNotFoundException` will occur.
+If `Path` not contains any file the `FileNotFoundException` will occur.  
 If `AccountName` or `AccountPassword` is invalid, the `InvalidOperationException` will occur.
 
 # Update service
