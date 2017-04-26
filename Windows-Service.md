@@ -141,9 +141,9 @@ Change account on which service is currently running:
 You can leave `domain` property empty or '.' to provide local domain.  
 If service is not existing, the `InvalidOperationException` will occur.
 
-# Get service status 
-get service current status:
+# Get service state
+get service current state, commonly known as status:
  
-    _shell.GetStatus(serviceName);
+    _shell.GetState(serviceName);
 
 If service is not existing, the `InvalidOperationException` will occur.
