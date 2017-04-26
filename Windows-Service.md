@@ -91,7 +91,7 @@ Possible `WindowsServiceConfigurationForUpdate` properties:
 
 It is not possible to update account (user) with this method. To update account, use `_shell.ChangeAccount` method.
 
-If service with provided `serviceName` is not existing the `ArgumentException` will occur.
+If service with provided `serviceName` is not existing the `InvalidOperationException` will occur.
 If `Path` not contains any file the `FileNotFoundException` will occur.
 
 # Uninstall service
@@ -99,14 +99,14 @@ uninstall process even if is running:
 
     _shell.Uninstall(serviceName); 
 
-if you provide wrong `serviceName` the `RuntimeException` will occur. 
+if you provide wrong `serviceName` the `InvalidOperationException` will occur. 
 
 # Start service
 start not-running service:
 
      _shell.Start(serviceName);
 
-returns `true` if service was successfully started. If you try start already running service, method will return `false` as a result.
+returns `true` when service was successfully started. If you try start already running service, method will return `false` as a result.
 
 If service is not existing, the `InvalidOperationException` will occur.
 
@@ -115,7 +115,23 @@ stop running service:
 
     _shell.Stop(serviceName);
 
-returns `true` if service was successfully started. It you try stop already stopped service, method will return `false`
+returns `true` when service was successfully started. If you try stop already stopped service, method will return `false`
+
+If service is not existing, the `InvalidOperationException` will occur.
+
+# Pause service
+pause running service: 
+    _shell.Pause(serviceName);
+
+returns `true` when service was successfully paused. If you try pause not running service, method will return `false` 
+
+If service is not existing, the `InvalidOperationException` will occur.
+
+# Continue service
+resume paused service:
+    _shell.Continue(serviceName);
+
+returns `true` when service was successfully resumed. If you try resume not paused service, method will return `false`
 
 If service is not existing, the `InvalidOperationException` will occur.
 
@@ -125,6 +141,7 @@ Change account on which service is currently running:
     _shell.ChangeAccount("serviceName", "accountName", "accountPassword", "accountDomain");
 
 You can leave `domain` property empty or '.' to provide local domain.
+If service is not existing, the `InvalidOperationException` will occur.
 
 # Get service status 
 get service current status:
