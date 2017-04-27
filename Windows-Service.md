@@ -147,3 +147,16 @@ get service current state, commonly known as status:
     _shell.GetState(serviceName);
 
 If service is not existing, the `InvalidOperationException` will occur.
+
+# Wait for state
+wait until service get expected state:
+
+    var serviceName = "testService"
+    var expetedState = WindowsServiceState.Running;
+    var timeout = TimeSpan.FromMilliseconds(1000);
+    
+    _shell.WaitForState(serviceName, expectedState, timeout)
+
+`timeout` parameter is optional and as default shell will wait 1000 milliseconds.  
+If service is not existing, the `InvalidOperationException` will occur.  
+If service is waiting too long, the `TimeoutException` will occur.
