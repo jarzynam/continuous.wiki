@@ -34,18 +34,18 @@ Install service by providing full service-options class:
      var configuration = new WindowsServiceConfiguration()
             {
                 Name = "TestService2",
-                DisplayName = "Nice test service",
                 Path = "C:\\CompiledTestService\\EmptyTestService.exe"
             };
     
     _shell.Install(configuration);
 
-In the simplest usage of installing service with custom configuration you must provide at least `Name`, `DisplayName` and `Path`.
+In the simplest usage of installing service with custom configuration you must provide at least `Name` and `Path`.
 Possible `WindowsServiceConfiguration` properties:
 
 | Parameter            | Description               |
 | :------------------  |:-----------------------------------------------------------------|
 | Name                 | Name of the service to install                                   |
+| Description          | Service description                                              |
 | DisplayName          | Display name of the service                                      |
 | Path                 | Fully qualified path to the service binary file                  |
 | AccountName          | Account name under which the service runs                        |
@@ -82,6 +82,7 @@ Possible `WindowsServiceConfigurationForUpdate` properties:
 
 | Parameter            | Description               |
 | :------------------  |:-----------------------------------------------------------------|
+| Description          | Service description                                              |
 | DisplayName          | Display name of the service                                      |
 | Path                 | Fully qualified path to the service binary file                  |
 | Type                 | Type of process which will be invoking this service. OwnProcess as default |
@@ -151,7 +152,7 @@ If service is not existing, the `InvalidOperationException` will occur.
 # Wait for state
 wait until service get expected state:
 
-    var serviceName = "testService"
+    var serviceName = "testService";
     var expetedState = WindowsServiceState.Running;
     var timeout = TimeSpan.FromMilliseconds(1000);
     
@@ -160,3 +161,10 @@ wait until service get expected state:
 `timeout` parameter is optional and as default shell will wait 1000 milliseconds.  
 If service is not existing, the `InvalidOperationException` will occur.  
 If service is waiting too long, the `TimeoutException` will occur.
+
+# Check if service exists
+quick check if service with provided name exists: 
+
+    _shell.Exists(serviceName)
+
+Returns `true` if service exist or `false` if not. 
