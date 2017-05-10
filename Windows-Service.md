@@ -96,14 +96,14 @@ If service with provided `serviceName` is not existing the `InvalidOperationExce
 If `Path` not contains any file the `FileNotFoundException` will occur.
 
 # Uninstall service
-uninstall process even if is running: 
+Uninstall process even if is running: 
 
     _shell.Uninstall(serviceName); 
 
 if you provide wrong `serviceName` the `InvalidOperationException` will occur. 
 
 # Start service
-start not-running service:
+Start not-running service:
 
      _shell.Start(serviceName);
 
@@ -111,7 +111,7 @@ Returns `true` when service was successfully started. If you try start already r
 If service is not existing, the `InvalidOperationException` will occur.
 
 # Stop service
-stop running service:
+Stop running service:
 
     _shell.Stop(serviceName);
 
@@ -119,7 +119,7 @@ Returns `true` when service was successfully started. If you try stop already st
 If service is not existing, the `InvalidOperationException` will occur.
 
 # Pause service
-pause running service: 
+Pause running service: 
     
     _shell.Pause(serviceName);
 
@@ -127,7 +127,7 @@ Returns `true` when service was successfully paused. If you try pause not runnin
 If service is not existing, the `InvalidOperationException` will occur.
 
 # Continue service
-resume paused service:
+Resume paused service:
     
     _shell.Continue(serviceName);
 
@@ -143,14 +143,14 @@ You can leave `domain` property empty or '.' to provide local domain.
 If service is not existing, the `InvalidOperationException` will occur.
 
 # Get service state
-get service current state, commonly known as status:
+Get service current state, commonly known as status:
  
     _shell.GetState(serviceName);
 
 If service is not existing, the `InvalidOperationException` will occur.
 
 # Wait for state
-wait until service get expected state:
+Wait until service get expected state:
 
     var serviceName = "testService";
     var expetedState = WindowsServiceState.Running;
@@ -163,7 +163,7 @@ If service is not existing, the `InvalidOperationException` will occur.
 If service is waiting too long, the `TimeoutException` will occur.
 
 # Check if service exists
-quick check if service with provided name exists: 
+Quick check if service with provided name exists: 
 
     _shell.Exists(serviceName)
 
