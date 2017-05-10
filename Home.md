@@ -1,6 +1,6 @@
 # Continuous 
 
-Continuous is set of useful nuget packages making managing some parts of Windows easier from c# code. For know almost thone are packages for managing:
+Continuous is set of useful nuget packages making managing some parts of Windows easier from c# code. For know almost done are packages for managing:
 * [Windows Service](https://github.com/jarzynam/continuous/wiki/Windows-Service)
 * [Users and User's local groups](https://github.com/jarzynam/continuous/wiki/User)
 
@@ -20,10 +20,10 @@ Creating new instance of the factory:
 
 If you have installed _Continuous.WindowsService_ nuget package, you can create shell instance for managing windows services:
 
-`var shell = _factory.WindowsServiceShell();`
+`var _windowsServiceShell = factory.WindowsServiceShell();`
 
 If you have installed _Continuous.User_ nuget package, you can create shells for managing users and local user groups: 
 
-    var localGroupShell= _factory.LocalUserGroup();
-    var userShell = _factory.UserShell();
+    var _localGroupShell= factory.LocalUserGroup();
+    var _userShell = factory.UserShell();
 
