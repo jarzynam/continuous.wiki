@@ -53,8 +53,9 @@ Possible `WindowsServiceConfiguration` properties:
 | AccountPassword      | Account password                                                 |
 | DriverName           | Driver object name for kernel and system-level drivers           |
 | Type                 | Type of process which will be invoking this service. OwnProcess as default |
-| ErrorControl         | Severity of the error if the Create method fails to start.       |
+| ErrorControl         | Severity of the error if the Create method fails to start        |
 | StartMode            | Start mode of the Windows base service. Auto as default          |
+| ServiceDependencies  | Collection of services names that must run before this service will start          |
 | InteractWithDesktop  | If true, the service can create or communicate with windows on the desktop. False as default      |
 
 If `Path` not contains any file the `FileNotFoundException` will occur.  
@@ -88,6 +89,7 @@ Possible `WindowsServiceConfigurationForUpdate` properties:
 | Type                 | Type of process which will be invoking this service. OwnProcess as default |
 | ErrorControl         | Severity of the error if the Create method fails to start.       |
 | StartMode            | Start mode of the Windows base service. Auto as default          |
+| ServiceDependencies  | Collection of services names that must run before this service will start          |
 | InteractWithDesktop  | If true, the service can create or communicate with windows on the desktop. False as default      |
 
 It is not possible to update account (user) with this method. To update account, use `_shell.ChangeAccount` method.
