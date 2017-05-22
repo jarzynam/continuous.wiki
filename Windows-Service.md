@@ -170,3 +170,14 @@ Quick check if service with provided name exists:
     _shell.Exists(serviceName)
 
 Returns `true` if service exist or `false` if not. 
+
+# Execute command
+Send custom command signal to service:
+    
+    int commandCode = 150; // range from 128 to 256
+    string serviceName = "testService";
+    
+    _shell.ExecuteCommand(serviceName, commandCode);
+    
+If service is not existing, the `InvalidOperationException` will occur.  
+If `commandCode` is out of range, the `ArgumentException` will occur.
