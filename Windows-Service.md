@@ -9,12 +9,21 @@ Create shell instance:
     var _shell = factory.WindowsServiceShell();
 
 # Get service 
+
+## IWindowsServiceShell
 Get comprehensive information about service:
     
     WindowsServiceInfo service = _shell.Get(serviceName);
 
-where `serviceName` is windows service name (not display name). It will return `null` if service not found. 
+where `serviceName` is windows service name. It will return `null` if service not found. 
 
+ ## WindowsServiceInfo (v3.0)
+Create new `WindowsServiceInfo` instance and fetch information about service:   
+    
+    WindowsServiceInfo service =  new WindowsServiceInfo(serviceName);
+
+If service with provided `serviceName` is not existing the `InvalidOperationException` will occur.  
+ 
 # Get all services
 Get list of all available windows services: 
 
@@ -62,6 +71,7 @@ If `Path` not contains any file the `FileNotFoundException` will occur.
 If `AccountName` or `AccountPassword` is invalid, the `InvalidOperationException` will occur.
 
 # Update service
+## IWindowsServiceShell
 Update existing service: 
 
     var serviceName = "testService"; 
@@ -97,6 +107,28 @@ It is not possible to update account (user) with this method. To update account,
 If service with provided `serviceName` is not existing the `InvalidOperationException` will occur.  
 If `Path` not contains any file the `FileNotFoundException` will occur.
 
+## WindowsServiceInfo (v3.0)
+It is possible to update all fields mentioned above directly from `WindowsServiceInfo` instance:
+
+    var service = new WindowsServiceInfo(serviceName);      // create instance
+
+    service.Change()                                        // start update process
+              .Description(newDescription)                  // set fields to update
+              .DisplayName(newDisplayName)
+              .Path(newPath)
+              .Type(newType)
+              .ErrorControl(newErrorControl)
+              .StartMode(newStartMode)
+              .ServiceDependencies(newServiceDependencies)
+              .InteractWithDesktop(newInteractWithDesktop)
+              .AccountName(newAccountName)
+              .AccountPassword(newAccountPassword)
+              .AccountDomain(newAccountDomain)
+              .Apply();                                    // finish update process and apply changes to service
+
+It is very important to invoke `.Apply()` at the end of the process to save all changes. Otherwise none of fields will be updated.  
+If `Path` not contains any file the `FileNotFoundException` will occur.
+ 
 # Uninstall service
 Uninstall process even if is running: 
 
