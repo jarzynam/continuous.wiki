@@ -239,11 +239,22 @@ Get service current state, commonly known as status:
 
 If service is not existing, the `InvalidOperationException` will occur.
 
-### WindowsServiceInfo
+### WindowsServiceInfo (v3.0)
+Check current `WindowsServiceInfo` instance state:
     
     var service = new WindowsServiceInfo(serviceName);
 
-    var state = service.State;
+    WindowsServiceState state = service.State;
+
+State (and other properties) will be updated after call `service.Refresh()` method. 
+
+# Refresh
+### WindowsServiceInfo (v3.0)
+Refresh all fields in `WindowsServiceInfo` instance: 
+
+    var service = new WindowsServiceInfo(serviceName);
+
+    service.Refresh();
 
 # Wait for state
 ### IWindowsServiceShell
@@ -260,11 +271,14 @@ If service is not existing, the `InvalidOperationException` will occur.
 If service is waiting too long, the `TimeoutException` will occur.
 
 ### WindowsServiceInfo (v3.0)
-    
+Wait until current `WindowsServiceInstance` get expected state:
+        
     var service = new WindowsServiceInfo(serviceName);
 
     service.WaitForState(WindowsServiceState.Running);
 
+If service is not existing, the `InvalidOperationException` will occur.  
+If service is waiting too long, the `TimeoutException` will occur.
 
 # Check if service exists
 ### IWindowsServiceShell
@@ -275,6 +289,7 @@ Quick check if service with provided name exists:
 Returns `true` if service exist or `false` if not. 
 
 ### WindowsServiceInfo (v3.0)
+Check if current `WindowsServiceInfo` instance is still exists (has not been uninstalled in the meantime):
     
     var service = new WindowsServiceInfo(serviceName);
 
@@ -295,8 +310,23 @@ If service is not existing, the `InvalidOperationException` will occur.
 If `commandCode` is out of range, the `ArgumentException` will occur.
 
 ### WindowsServiceInfo (v3.0)
-    
+Execute command on exinsting `WindowsServiceInfo` instance: 
+        
     var service = new WindowsServiceInfo(serviceName);
-    int commandCode = 150; // range form 128 to 256
+    int commandCode = 150; // range from 128 to 256
     
     service.Execute(commandCode);
+
+if `commandCode` is out of range, the `ArgumentException` will occur.  
+
+# Batch Operations
+### WindowsServiceInfo (v3.0)
+It is possible to invoke multiple methods in one call: 
+
+    var service = new WindowsServiceInfo(serviceName);
+
+    service.Stop()
+           .Change()
+           .Description("new description")
+           .Apply()
+           .Start();
