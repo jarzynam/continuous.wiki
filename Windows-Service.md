@@ -158,11 +158,15 @@ Returns `true` when service was successfully started. If you try start already r
 If service is not existing, the `InvalidOperationException` will occur.
 
 ### WindowsServiceInfo (v3.0)
+Start current instance of `WindowsServiceInfo`:  
 
     var service = new WindowsServiceInfo(serviceName);
 
-    service.Start();
+    service.Start(); // start service and wait for 'Running' state
 
+`Start()` method has default `WaitForState` parameter set to true. You can force not waiting for state behavior:
+
+    service.Start(false); // will not wait for 'Running' state 
 
 # Stop service
 ### IWindowsServiceShell
@@ -174,11 +178,15 @@ Returns `true` when service was successfully started. If you try stop already st
 If service is not existing, the `InvalidOperationException` will occur.
 
 ### WindowsServiceInfo (v3.0)
-
+Stop current instance of `WindowsServiceInfo`: 
+    
     var service = new WindowsServiceInfo(serviceName);
 
-    service.Stop();
+    service.Stop(); // Stop service and wait for 'Stopped' state
 
+`Stop()` method has default `WaitForState` parameter set to true. You can force not waiting for state behavior:
+
+    service.Stop(false); // will not wait for 'Stopped' state 
 
 # Pause service
 ### IWindowsServiceShell
@@ -190,10 +198,15 @@ Returns `true` when service was successfully paused. If you try pause not runnin
 If service is not existing, the `InvalidOperationException` will occur.
 
 ### WindowsServiceInfo (v3.0)
+Pause current instance of `WindowsServiceInfo`: 
 
     var service = new WindowsServiceInfo(serviceName);
 
-    service.Pause();
+    service.Pause();  // pause service and wait for 'Paused' state
+
+`Pause()` method has default `WaitForState` parameter set to true. You can force not waiting for state behavior:
+
+    service.Pause(false); // will not wait for 'Paused' state 
 
 # Continue service
 ### IWindowsServiceShell
@@ -205,10 +218,15 @@ Returns `true` when service was successfully resumed. If you try resume not paus
 If service is not existing, the `InvalidOperationException` will occur.
 
 ### WindowsServiceInfo (v3.0)
+Resume currend instance of `WindowsServiceInfo`:
 
     var service = new WindowsServiceInfo(serviceName);
 
-    service.Continue();
+    service.Continue();  // resume service and wait for 'Running' state
+
+`Continue()` method has default `WaitForState` parameter set to true. You can force not waiting for state behavior:
+
+    service.Continue(false); // will not wait for 'Running' state 
 
 # Change service account
 ### IWindowsServiceShell
@@ -220,7 +238,8 @@ You can leave `domain` property empty or '.' to provide local domain.
 If service is not existing, the `InvalidOperationException` will occur.
 
 ### WindowsServiceInfo (v3.0)
-
+Update account is also possible by updating process in current `WindowsServiceInfo` instance:
+    
     var service = new WindowsServiceInfo(serviceName);
 
     service.Change()                           // start update proccess
@@ -246,7 +265,7 @@ Check current `WindowsServiceInfo` instance state:
 
     WindowsServiceState state = service.State;
 
-State (and other properties) will be updated after call `service.Refresh()` method. 
+State (and other properties) will be updated after call `service.Refresh()` method
 
 # Refresh
 ### WindowsServiceInfo (v3.0)
@@ -289,7 +308,7 @@ Quick check if service with provided name exists:
 Returns `true` if service exist or `false` if not. 
 
 ### WindowsServiceInfo (v3.0)
-Check if current `WindowsServiceInfo` instance is still exists (has not been uninstalled in the meantime):
+Check if current `WindowsServiceInfo` instance is still existing (for example has not been uninstalled in the meantime):
     
     var service = new WindowsServiceInfo(serviceName);
 
