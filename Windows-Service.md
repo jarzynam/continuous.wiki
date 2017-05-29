@@ -8,6 +8,25 @@ Create shell instance:
     
     var _shell = factory.WindowsServiceShell();
 
+# Available methods
+* [Get](https://github.com/jarzynam/continuous/wiki/Windows-Service#get-service)
+* [Get all](https://github.com/jarzynam/continuous/wiki/Windows-Service#get-all-services)
+* [Install](https://github.com/jarzynam/continuous/wiki/Windows-Service#install-service)
+* [Update](https://github.com/jarzynam/continuous/wiki/Windows-Service#update-service)
+* [Uninstall](https://github.com/jarzynam/continuous/wiki/Windows-Service#uninstall-service)
+* [Start](https://github.com/jarzynam/continuous/wiki/Windows-Service#start-service)
+* [Stop](https://github.com/jarzynam/continuous/wiki/Windows-Service#stop-service)
+* [Pause](https://github.com/jarzynam/continuous/wiki/Windows-Service#pause-service)
+* [Continue](https://github.com/jarzynam/continuous/wiki/Windows-Service#continue-service)
+* [Change account](https://github.com/jarzynam/continuous/wiki/Windows-Service#change-service-account)
+* [Get state](https://github.com/jarzynam/continuous/wiki/Windows-Service#get-service-state)
+* [Refresh](https://github.com/jarzynam/continuous/wiki/Windows-Service#refresh)
+* [Wait for state](https://github.com/jarzynam/continuous/wiki/Windows-Service#wait-for-state)
+* [Exists](https://github.com/jarzynam/continuous/wiki/Windows-Service#check-if-service-exists)
+* [Execute command](https://github.com/jarzynam/continuous/wiki/Windows-Service#execute-command)
+* [Batch operations](https://github.com/jarzynam/continuous/wiki/Windows-Service#batch-operations)
+
+
 # Get service 
 
 ### IWindowsServiceShell
