@@ -10,14 +10,14 @@ Create shell instance:
 
 # Get service 
 
-## IWindowsServiceShell
+### IWindowsServiceShell
 Get comprehensive information about service:
     
     WindowsServiceInfo service = _shell.Get(serviceName);
 
 where `serviceName` is windows service name. It will return `null` if service not found. 
 
- ## WindowsServiceInfo (v3.0)
+### WindowsServiceInfo (v3.0)
 Create new `WindowsServiceInfo` instance and fetch information about service:   
     
     WindowsServiceInfo service =  new WindowsServiceInfo(serviceName);
@@ -25,19 +25,23 @@ Create new `WindowsServiceInfo` instance and fetch information about service:
 If service with provided `serviceName` is not existing the `InvalidOperationException` will occur.  
  
 # Get all services
+### IWindowsServiceShell
 Get list of all available windows services: 
 
     List<WindowsServiceInfo> services = _shell.GetAll();
  
 # Install service 
-## simple
+### IWindowsServiceShell
+**simple**
+
 Install service by providing only name and path to service file: 
     
     _shell.Install(serviceName, servicePath);
 
 `servicePath `is full path to service executable file, like `"C:\Test\bin\WindowsServcie.exe"` If you provide wrong `Path` the `FileNotFoundException` will occur.
 
-## advanced
+**advanced**
+
 Install service by providing full service-options class: 
     
      var configuration = new WindowsServiceConfiguration()
@@ -71,7 +75,7 @@ If `Path` not contains any file the `FileNotFoundException` will occur.
 If `AccountName` or `AccountPassword` is invalid, the `InvalidOperationException` will occur.
 
 # Update service
-## IWindowsServiceShell
+### IWindowsServiceShell
 Update existing service: 
 
     var serviceName = "testService"; 
@@ -107,7 +111,7 @@ It is not possible to update account (user) with this method. To update account,
 If service with provided `serviceName` is not existing the `InvalidOperationException` will occur.  
 If `Path` not contains any file the `FileNotFoundException` will occur.
 
-## WindowsServiceInfo (v3.0)
+### WindowsServiceInfo (v3.0)
 It is possible to update all fields mentioned above directly from `WindowsServiceInfo` instance:
 
     var service = new WindowsServiceInfo(serviceName);      // create instance
@@ -126,17 +130,26 @@ It is possible to update all fields mentioned above directly from `WindowsServic
               .AccountDomain(newAccountDomain)
               .Apply();                                    // finish update process and apply changes to service
 
-It is very important to invoke `.Apply()` at the end of the process to save all changes. Otherwise none of fields will be updated.  
+It is very important to invoke `Apply()` at the end of the process to save all changes. Otherwise none of fields will be updated.  
 If `Path` not contains any file the `FileNotFoundException` will occur.
  
 # Uninstall service
+### IWindowsServiceShell
 Uninstall process even if is running: 
 
     _shell.Uninstall(serviceName); 
 
 if you provide wrong `serviceName` the `InvalidOperationException` will occur. 
 
+### WindowsServiceInfo (v3.0)
+Uninstall current instance of `WindowsServiceInfo`:
+
+    var service = new WindowsServiceInfo(serviceName);
+
+    service.Uninstall();
+
 # Start service
+### IWindowsServiceShell
 Start not-running service:
 
      _shell.Start(serviceName);
@@ -144,7 +157,15 @@ Start not-running service:
 Returns `true` when service was successfully started. If you try start already running service, method will return `false` as a result.  
 If service is not existing, the `InvalidOperationException` will occur.
 
+### WindowsServiceInfo (v3.0)
+
+    var service = new WindowsServiceInfo(serviceName);
+
+    service.Start();
+
+
 # Stop service
+### IWindowsServiceShell
 Stop running service:
 
     _shell.Stop(serviceName);
@@ -152,7 +173,15 @@ Stop running service:
 Returns `true` when service was successfully started. If you try stop already stopped service, method will return `false`.  
 If service is not existing, the `InvalidOperationException` will occur.
 
+### WindowsServiceInfo (v3.0)
+
+    var service = new WindowsServiceInfo(serviceName);
+
+    service.Stop();
+
+
 # Pause service
+### IWindowsServiceShell
 Pause running service: 
     
     _shell.Pause(serviceName);
@@ -160,7 +189,14 @@ Pause running service:
 Returns `true` when service was successfully paused. If you try pause not running service, method will return `false`.  
 If service is not existing, the `InvalidOperationException` will occur.
 
+### WindowsServiceInfo (v3.0)
+
+    var service = new WindowsServiceInfo(serviceName);
+
+    service.Pause();
+
 # Continue service
+### IWindowsServiceShell
 Resume paused service:
     
     _shell.Continue(serviceName);
@@ -168,7 +204,14 @@ Resume paused service:
 Returns `true` when service was successfully resumed. If you try resume not paused service, method will return `false`.  
 If service is not existing, the `InvalidOperationException` will occur.
 
+### WindowsServiceInfo (v3.0)
+
+    var service = new WindowsServiceInfo(serviceName);
+
+    service.Continue();
+
 # Change service account
+### IWindowsServiceShell
 Change account on which service is currently running: 
 
     _shell.ChangeAccount("serviceName", "accountName", "accountPassword", "accountDomain");
@@ -176,34 +219,71 @@ Change account on which service is currently running:
 You can leave `domain` property empty or '.' to provide local domain.  
 If service is not existing, the `InvalidOperationException` will occur.
 
+### WindowsServiceInfo (v3.0)
+
+    var service = new WindowsServiceInfo(serviceName);
+
+    service.Change()                           // start update proccess
+             .AccountName("accountName")       // set properties
+             .AccountPassword("accountName")
+             .AccountDomain(".")
+             .Apply();                         // apply changes
+
+It is very important to invoke `Apply()` at the end of the process to save all changes. Otherwise none of fields will be updated.  
+
 # Get service state
+### IWindowsServiceShell
 Get service current state, commonly known as status:
  
     _shell.GetState(serviceName);
 
 If service is not existing, the `InvalidOperationException` will occur.
 
+### WindowsServiceInfo
+    
+    var service = new WindowsServiceInfo(serviceName);
+
+    var state = service.State;
+
 # Wait for state
+### IWindowsServiceShell
 Wait until service get expected state:
 
     var serviceName = "testService";
     var expetedState = WindowsServiceState.Running;
     var timeout = TimeSpan.FromMilliseconds(1000);
     
-    _shell.WaitForState(serviceName, expectedState, timeout)
+    _shell.WaitForState(serviceName, expectedState, timeout);
 
 `timeout` parameter is optional and as default shell will wait 1000 milliseconds.  
 If service is not existing, the `InvalidOperationException` will occur.  
 If service is waiting too long, the `TimeoutException` will occur.
 
+### WindowsServiceInfo (v3.0)
+    
+    var service = new WindowsServiceInfo(serviceName);
+
+    service.WaitForState(WindowsServiceState.Running);
+
+
 # Check if service exists
+### IWindowsServiceShell
 Quick check if service with provided name exists: 
 
-    _shell.Exists(serviceName)
+    _shell.Exists(serviceName);
 
 Returns `true` if service exist or `false` if not. 
 
+### WindowsServiceInfo (v3.0)
+    
+    var service = new WindowsServiceInfo(serviceName);
+
+    service.Exists(serviceName);
+
+Returns `true` if service exist or `false` if not.  
+
 # Execute command
+### IWindowsServiceShell
 Send custom command signal to service:
     
     int commandCode = 150; // range from 128 to 256
@@ -213,3 +293,10 @@ Send custom command signal to service:
     
 If service is not existing, the `InvalidOperationException` will occur.  
 If `commandCode` is out of range, the `ArgumentException` will occur.
+
+### WindowsServiceInfo (v3.0)
+    
+    var service = new WindowsServiceInfo(serviceName);
+    int commandCode = 150; // range form 128 to 256
+    
+    service.Execute(commandCode);
