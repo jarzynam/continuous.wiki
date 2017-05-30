@@ -23,7 +23,7 @@ If you have installed _Continuous.WindowsService_ nuget package, you can create 
 `var _windowsServiceShell = factory.WindowsServiceShell();`
 
 If you have installed _Continuous.User_ nuget package, you can create shells for managing users and local user groups: 
-
-    var _localGroupShell= factory.LocalUserGroup();
-    var _userShell = factory.UserShell();
-
+``` C#
+var _localGroupShell= factory.LocalUserGroup();
+var _userShell = factory.UserShell();
+```
