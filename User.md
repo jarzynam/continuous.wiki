@@ -2,82 +2,82 @@ This package provides functionality for managing user's accounts and user's loca
 
 # How to start
 Before you start see [main prerequisites](https://github.com/jarzynam/continuous/wiki#prerequisites).
+``` c#    
+var factory = new ContinuousManagementFactory();
     
-    var factory = new ContinuousManagementFactory();
-    
-    var _userShell = factory.UserShell();
-    var _groupShell = factory.LocalUserGroup();
-
+var _userShell = factory.UserShell();
+var _groupShell = factory.LocalUserGroup();
+```
 
 # Create user
 Add new user: 
-
-    var user =  new UserModel
-            {
-                Name = "testUser1",
-                FullName = "Test User 1",
-                Description = "Delete this user after tests",
-                Password = "Test123",
-                Expires = new DateTime(2018, 01, 01)
-            };
+```C#
+var user =  new UserModel
+{
+    Name = "testUser1",
+    FullName = "Test User 1",
+    Description = "Delete this user after tests",
+    Password = "Test123",
+    Expires = new DateTime(2018, 01, 01)
+};
     
-    _userShell.Create(user);
-
+_userShell.Create(user);
+```
 Leave `Expires = null` if user account should never expire. 
 If you try add user with already existing name, the `InvalidOperationException` will occur. 
 
 # Remove user
 Remove existing user: 
-
-    _userShell.Remove(userName);
-
+```c#
+_userShell.Remove(userName);
+```
 if you try remove non-existing user the `InvalidOperationException` will occur.
 
 # Get user
 Get existing user: 
-    
-    var user = _userShell.Get(userName);
-
+```c#    
+var user = _userShell.Get(userName);
+```
 If you try get non-existing user the `InvalidOperationException` will occur.
 
 # Create local user group
 Create new local group:
-
-    _groupShell.Create(groupName, groupDescription);
-
+```c#
+_groupShell.Create(groupName, groupDescription);
+```
 If you try add group with already existing name, the `InvalidOperationException` will occur.
 
 # Remove local user group
 Remove existing group: 
-
-    _groupShell.Remove(groupName);
-
+```c#
+_groupShell.Remove(groupName);
+```
 If you try remove non-existing group, the `InvalidOperationException` will occur
 
 # Get local user group 
 Get existing group: 
-
-    var group = _groupShell.Get(groupName);
-
+```c#
+var group = _groupShell.Get(groupName);
+```
 With this method you can get group `group.Name`, `group.Description` and all user names who are assigned to this group as `group.Members`
 
 # Assign user to local user group
 assign list of users to existing user: 
+```c#    
+var groupName = "testGroup";
+var users = new List<string> { "User1" };
     
-    var groupName = "testGroup";
-    var users = new List<string> { "User1" };
-    
-    _groupShell.AssignUsers(groupName, users);
-
-If you try assign empty or `null` user's listor provide invalid `groupName`, the `InvalidOperationException` will occur.
+_groupShell.AssignUsers(groupName, users);
+```
+If you try assign empty or `null` list of users or provide invalid `groupName`, the `InvalidOperationException` will occur.
 
 # Remove users from local group
 remove assigned users from existing group: 
-
-    var groupName = "testGroup";
-    var users = new List<string> { "User1" };
+```c#
+var groupName = "testGroup";
+var users = new List<string> { "User1" };
     
-    _groupShell.RemoveUsers(groupName, users);
-
+_groupShell.RemoveUsers(groupName, users);
+```
 
 If you try remove empty or `null` user's list or provide invalid `groupName`, the `InvalidOperationException` will occur.
