@@ -40,6 +40,13 @@ var user = _userShell.Get(userName);
 ```
 If you try get non-existing user the `InvalidOperationException` will occur.
 
+# Change user password
+Change existing user password: 
+```c#    
+var user = _userShell.ChangePassword(userName, newPassword);
+```
+If you try change password in non-existing user the `InvalidOperationException` will occur.
+
 # Create local user group
 Create new local group:
 ```c#
