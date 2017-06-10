@@ -36,9 +36,16 @@ if you try remove non-existing user the `InvalidOperationException` will occur.
 # Get user
 Get existing user: 
 ```c#    
-var user = _userShell.Get(userName);
+UserModel user = _userShell.Get(userName);
 ```
-If you try get non-existing user the `InvalidOperationException` will occur.
+Returns `null` if user is not existing.
+
+# Exists user
+Check if user exists
+```c#
+bool exists = _userShell.Exists(userName);
+```
+Returns `true` if user exists.
 
 # Change user password
 Change existing user password: 
