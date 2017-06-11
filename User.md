@@ -54,6 +54,38 @@ _userShell.ChangePassword(userName, newPassword);
 ```
 If you try change password in non-existing user the `InvalidOperationException` will occur.
 
+# Set password required
+Specify whether the password will required:
+```c#
+_userShell.SetPasswordRequired(userName, false);
+```
+User as default has set this value to `true`.   
+If user is not existing, the `InvalidOperationException` will occur.
+
+# Set password can be changed by user
+Specify whether user be able to change his password:
+```c#
+_userShell.SetPasswordCanBeChangedByUser(userName, false);
+```
+User as default has set this value to `true`.  
+If user is not existing, the `InvalidOperationException` will occur.
+
+# Set password can expire 
+Specify whether the user's password can expire:
+```c#
+_userShell.SetPasswordCanExpire(userName, false);
+```
+User as default has set this value to `true`.  
+If user is not existing, the `InvalidOperationException` will occur.
+
+# Set password expired 
+Specify whether the user's password has been expired: 
+```c#
+_userShell.SetPasswordExpired(userName, true);
+```
+If true, user will be forced to change the password at next login.  
+If user is not existing, the `InvalidOperationException` will occur.
+
 # Create local user group
 Create new local group:
 ```c#
