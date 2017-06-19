@@ -1,4 +1,4 @@
-This package provides functionality for managing user's accounts and user's local groups in basic scenarios. 
+This package provides functionality for managing local user's accounts and user's local groups in basic scenarios. 
 
 # How to start
 Before you start see [main prerequisites](https://github.com/jarzynam/continuous/wiki#prerequisites).
@@ -12,7 +12,7 @@ var _groupShell = factory.LocalUserGroup();
 # Create user
 Add new user: 
 ```C#
-var user =  new UserModel
+var user =  new LocalUserCreateModel // in package older than 1.2.1 use UserModel class
 {
     Name = "testUser1",
     FullName = "Test User 1",
@@ -20,7 +20,6 @@ var user =  new UserModel
     Password = "Test123",
     Expires = new DateTime(2018, 01, 01)
 };
-    
 _userShell.Create(user);
 ```
 Leave `Expires = null` if user account should never expire. 
@@ -36,7 +35,7 @@ if you try remove non-existing user the `InvalidOperationException` will occur.
 # Get user
 Get existing user: 
 ```c#    
-UserModel user = _userShell.Get(userName);
+LocalUserInfo user = _userShell.GetLocalUser(userName); // in package older than v1.2.1 use _userShell.Get(userName);
 ```
 Returns `null` if user is not existing.
 
