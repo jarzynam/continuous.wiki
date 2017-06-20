@@ -85,6 +85,14 @@ _userShell.SetPasswordExpired(userName, true);
 If true, user will be forced to change the password at next login.  
 If user is not existing, the `InvalidOperationException` will occur.
 
+# Set account disabled 
+Specify whether the user's account has been disabled: 
+```c#
+_userShell.SetAccountDisabled(userName, true);
+```
+If true, the account will be disabled and user will not be able to login.  
+If user is not existing, the `InvalidOperationException` will occur.  
+
 # Create local user group
 Create new local group:
 ```c#
