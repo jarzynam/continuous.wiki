@@ -12,7 +12,8 @@ var _groupShell = factory.LocalUserGroup();
 # Create user
 Add new user: 
 ```C#
-var user =  new LocalUserCreateModel // in package older than 1.2.1 use UserModel class
+// in package older than 1.2.1 use UserModel class
+var user =  new LocalUserCreateModel 
 {
     Name = "testUser1",
     FullName = "Test User 1",
@@ -35,9 +36,16 @@ if you try remove non-existing user the `InvalidOperationException` will occur.
 # Get user
 Get existing user: 
 ```c#    
-LocalUserInfo user = _userShell.GetLocalUser(userName); // in package older than v1.2.1 use _userShell.Get(userName);
+// in package older than v1.2.1 use _userShell.Get(userName);
+LocalUserInfo user = _userShell.GetLocalUser(userName);
 ```
 Returns `null` if user is not existing.
+
+# Get logged in user
+Get user which is currently logged in:
+```c#    
+LocalUserInfo user = _userShell.GetLoggedInUser();
+```
 
 # Exists user
 Check if user exists
@@ -78,7 +86,7 @@ User as default has set this value to `true`.
 If user is not existing, the `InvalidOperationException` will occur.
 
 # Set password expired 
-Specify whether the user's password has been expired: 
+Specify whether the user's password is expired: 
 ```c#
 _userShell.SetPasswordExpired(userName, true);
 ```
@@ -86,7 +94,7 @@ If true, user will be forced to change the password at next login.
 If user is not existing, the `InvalidOperationException` will occur.
 
 # Set account disabled 
-Specify whether the user's account has been disabled: 
+Specify whether the user's account is disabled: 
 ```c#
 _userShell.SetAccountDisabled(userName, true);
 ```
