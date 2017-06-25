@@ -46,6 +46,11 @@ Get user which is currently logged in:
 ```c#    
 LocalUserInfo user = _userShell.GetLoggedInUser();
 ```
+# Get all users
+Get all users from current domain:
+```c#    
+List<LocalUserInfo> users = _userShell.GetAllUsers();
+```
 
 # Exists user
 Check if user exists
