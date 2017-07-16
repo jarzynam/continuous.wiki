@@ -103,7 +103,15 @@ Specify whether the user's account is disabled:
 ```c#
 _userShell.SetAccountDisabled(userName, true);
 ```
-If true, the account will be disabled and user will not be able to login.  
+If `true`, the account will be disabled and user will not be able to login.  
+If user is not existing, the `InvalidOperationException` will occur.  
+
+# Set user visibility 
+Set user visibility in windows welcome (login) screen:
+```c#
+_userShell.SetUserVisibility(userName, false); //hide user
+```
+If `false`, user will be hidden in windows welcome screen. As default, visibility is always set to `true`.  
 If user is not existing, the `InvalidOperationException` will occur.  
 
 # Create local user group
