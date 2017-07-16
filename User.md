@@ -66,7 +66,7 @@ _userShell.ChangePassword(userName, newPassword);
 ```
 If you try change password in non-existing user the `InvalidOperationException` will occur.
 
-# Set password required
+# Set PasswordRequired
 Specify whether the password will required:
 ```c#
 _userShell.SetPasswordRequired(userName, false);
@@ -74,7 +74,7 @@ _userShell.SetPasswordRequired(userName, false);
 User as default has set this value to `true`.   
 If user is not existing, the `InvalidOperationException` will occur.
 
-# Set password can be changed by user
+# Set PasswordCanBeChangedByUser
 Specify whether user be able to change his password:
 ```c#
 _userShell.SetPasswordCanBeChangedByUser(userName, false);
@@ -82,7 +82,7 @@ _userShell.SetPasswordCanBeChangedByUser(userName, false);
 User as default has set this value to `true`.  
 If user is not existing, the `InvalidOperationException` will occur.
 
-# Set password can expire 
+# Set PasswordCanExpire 
 Specify whether the user's password can expire:
 ```c#
 _userShell.SetPasswordCanExpire(userName, false);
@@ -90,7 +90,7 @@ _userShell.SetPasswordCanExpire(userName, false);
 User as default has set this value to `true`.  
 If user is not existing, the `InvalidOperationException` will occur.
 
-# Set password expired 
+# Set PasswordExpired 
 Specify whether the user's password is expired: 
 ```c#
 _userShell.SetPasswordExpired(userName, true);
@@ -98,7 +98,7 @@ _userShell.SetPasswordExpired(userName, true);
 If true, user will be forced to change the password at next login.  
 If user is not existing, the `InvalidOperationException` will occur.
 
-# Set account disabled 
+# Set AccountDisabled 
 Specify whether the user's account is disabled: 
 ```c#
 _userShell.SetAccountDisabled(userName, true);
@@ -106,7 +106,7 @@ _userShell.SetAccountDisabled(userName, true);
 If `true`, the account will be disabled and user will not be able to login.  
 If user is not existing, the `InvalidOperationException` will occur.  
 
-# Set user visibility 
+# Set UserVisibility 
 Set user visibility in windows welcome (login) screen:
 ```c#
 _userShell.SetUserVisibility(userName, false); //hide user
