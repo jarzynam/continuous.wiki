@@ -396,6 +396,7 @@ It is possible to invoke multiple methods in one call:
 ``` c#
 var service = new WindowsServiceInfo(serviceName);
 
+// stop service, change description and start service
 service.Stop()
        .Change()
        .Description("new description")
