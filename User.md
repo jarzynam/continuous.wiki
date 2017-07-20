@@ -10,6 +10,7 @@ var _groupShell = factory.LocalUserGroup();
 ```
 
 # Create user
+## IUserShell:
 Add new user: 
 ```C#
 // in package older than 1.2.1 use UserModel class
@@ -27,13 +28,23 @@ Leave `Expires = null` if user account should never expire.
 If you try add user with already existing name, the `InvalidOperationException` will occur. 
 
 # Remove user
+## IUserShell
 Remove existing user: 
 ```c#
 _userShell.Remove(userName);
 ```
 if you try remove non-existing user the `InvalidOperationException` will occur.
 
+## LocalUserInfo (v2.0)
+Remove existing user:
+```c#
+var user = new LocalUserInfo("userName");
+user.Remove();
+```
+if you try to create user instance for non-existing user or remove already removed user the `InvalidOperationException` will occur.
+
 # Get user
+## IUserShell:
 Get existing user: 
 ```c#    
 // in package older than v1.2.1 use _userShell.Get(userName);
@@ -41,23 +52,49 @@ LocalUserInfo user = _userShell.GetLocalUser(userName);
 ```
 Returns `null` if user is not existing.
 
+## LocalUserInfo (v2.0): 
+Get existing user:
+```c#
+var user = new LocalUserInfo("userName");
+```
+Throws `InvalidOperationException` if user doesn't exists.
+
+# Refresh user
+## LocalUserInfo (v2.0):
+Refresh properties in current user instance:
+```c#
+var user = new LocalUserInfo("userName");
+user.Refresh();
+```
+Throws `InvalidOperationException` if user doesn't exists.
+
 # Get logged in user
+## IUserShell: 
 Get user which is currently logged in:
 ```c#    
 LocalUserInfo user = _userShell.GetLoggedInUser();
 ```
 # Get all users
+## IUserShell
 Get all users from current domain:
 ```c#    
 List<LocalUserInfo> users = _userShell.GetAllUsers();
 ```
 
 # Exists user
+## IUserShell
 Check if user exists
 ```c#
 bool exists = _userShell.Exists(userName);
 ```
 Returns `true` if user exists.
+## LocalUserInfo (v2.0):
+Check if user exists
+```c#
+var user = new LocalUserInfo("userName"); // throws exception when user doesn't exist
+bool exists = user.Exists(); // if user has been removed, returns false
+```
+Returns `true` if user still existing.
 
 # Change user password
 Change existing user password: 
