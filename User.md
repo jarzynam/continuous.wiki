@@ -28,14 +28,14 @@ Leave `Expires = null` if user account should never expire.
 If you try add user with already existing name, the `InvalidOperationException` will occur. 
 
 # Remove user
-## IUserShell
+## IUserShell:
 Remove existing user: 
 ```c#
 _userShell.Remove(userName);
 ```
 if you try remove non-existing user the `InvalidOperationException` will occur.
 
-## LocalUserInfo (v2.0)
+## LocalUserInfo (v2.0):
 Remove existing user:
 ```c#
 var user = new LocalUserInfo("userName");
@@ -75,14 +75,14 @@ Get user which is currently logged in:
 LocalUserInfo user = _userShell.GetLoggedInUser();
 ```
 # Get all users
-## IUserShell
+## IUserShell:
 Get all users from current domain:
 ```c#    
 List<LocalUserInfo> users = _userShell.GetAllUsers();
 ```
 
 # Exists user
-## IUserShell
+## IUserShell:
 Check if user exists
 ```c#
 bool exists = _userShell.Exists(userName);
@@ -97,11 +97,37 @@ bool exists = user.Exists(); // if user has been removed, returns false
 Returns `true` if user still existing.
 
 # Change user password
+## IUserShell: 
 Change existing user password: 
-```c#    
-_userShell.ChangePassword(userName, newPassword);
+```c#
+// not secure
+_userShell.ChangePassword("userName", "newPassword");
+
+// secure
+var securePassword = new SecurePassword();
+securePassword.AppendChar('n');
+securePassword.AppendChar('W');
+securePassword.AppendChar('x');
+
+_shell.ChangePassword("userName", securePassword);
 ```
-If you try change password in non-existing user the `InvalidOperationException` will occur.
+If you try change password in non-existing user the `InvalidOperationException` will occur.  
+
+## LocalUserInfo (v2.0):
+Change password in current user:
+```c#
+var securePassword = new SecurePassword();
+securePassword.AppendChar('n');
+securePassword.AppendChar('W');
+securePassword.AppendChar('x');
+
+var user = new LocalUserInfo("userName");
+
+user.Change()
+    .Password(securePassword)
+    .Apply();
+```
+If you try change password in non-existing user the `InvalidOperationException` will occur.  
 
 # Set PasswordRequired
 Specify whether the password will required:
