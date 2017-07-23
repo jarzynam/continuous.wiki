@@ -130,14 +130,27 @@ user.Change()
 If you try change password in non-existing user the `InvalidOperationException` will occur.  
 
 # Set PasswordRequired
-Specify whether the password will required:
+## IUserShell:
+Specify whether the password will required at user logon:
 ```c#
 _userShell.SetPasswordRequired(userName, false);
 ```
 User as default has set this value to `true`.   
 If user is not existing, the `InvalidOperationException` will occur.
 
+## LocalUserInfo (v2.0):
+Specify whether the password will required at user logon:
+```c#
+var user = new LocalUserInfo("userName");
+
+user.Change()
+    .PasswordRequired(false)
+    .Apply();
+```
+If user is not existing, the `InvalidOperationException` will occur.  
+
 # Set PasswordCanBeChangedByUser
+## IUserShell:
 Specify whether user be able to change his password:
 ```c#
 _userShell.SetPasswordCanBeChangedByUser(userName, false);
@@ -145,7 +158,19 @@ _userShell.SetPasswordCanBeChangedByUser(userName, false);
 User as default has set this value to `true`.  
 If user is not existing, the `InvalidOperationException` will occur.
 
+## LocalUserInfo (v2.0):
+Specify wheter the password can be changed by user:  
+```c#
+var user = new LocalUserInfo("userName");
+
+user.Change()
+    .PasswordCanBeChangedByUser(false)
+    .Apply();
+```
+If user is not existing, the `InvalidOperationException` will occur.
+
 # Set PasswordCanExpire 
+## IUserShell:
 Specify whether the user's password can expire:
 ```c#
 _userShell.SetPasswordCanExpire(userName, false);
@@ -153,7 +178,19 @@ _userShell.SetPasswordCanExpire(userName, false);
 User as default has set this value to `true`.  
 If user is not existing, the `InvalidOperationException` will occur.
 
+## LocalUserInfo (v2.0): 
+Specify wheter the password can expire:
+```c#
+var user = new LocalUserInfo("userName");
+
+user.Change()
+    .PasswordCanExpire(true)
+    .Apply();
+```
+If user is not existing, the `InvalidOperationException` will occur.  
+
 # Set PasswordExpired 
+## IUserShell: 
 Specify whether the user's password is expired: 
 ```c#
 _userShell.SetPasswordExpired(userName, true);
@@ -161,7 +198,20 @@ _userShell.SetPasswordExpired(userName, true);
 If true, user will be forced to change the password at next login.  
 If user is not existing, the `InvalidOperationException` will occur.
 
-# Set AccountDisabled 
+## LocalUserInfo (v2.0):
+Specify whether the user's password is expired: 
+```c#
+var user = new LocalUserInfo("userName");
+
+user.Change()
+    .PasswordExpired(true)
+    .Apply();
+```
+If true, user will be forced to change the password at next login.  
+If user is not existing, the `InvalidOperationException` will occur.  
+
+# Set AccountDisabled
+## IUserShell: 
 Specify whether the user's account is disabled: 
 ```c#
 _userShell.SetAccountDisabled(userName, true);
@@ -169,10 +219,36 @@ _userShell.SetAccountDisabled(userName, true);
 If `true`, the account will be disabled and user will not be able to login.  
 If user is not existing, the `InvalidOperationException` will occur.  
 
+## LocalUserInfo (v2.0): 
+Specify whether the user's account is disabled: 
+```c#
+var user = new LocalUserInfo("userName");
+
+user.Change()
+    .AccountDisabled(true)
+    .Apply();
+```
+If `true`, the account will be disabled and user will not be able to login.  
+If user is not existing, the `InvalidOperationException` will occur.  
+
 # Set UserVisibility 
+## IUserShell:
 Set user visibility in windows welcome (login) screen:
 ```c#
 _userShell.SetUserVisibility(userName, false); //hide user
+```
+If `false`, user will be hidden in windows welcome screen. As default, visibility is always set to `true`.  
+If user is not existing, the `InvalidOperationException` will occur.  
+
+## LocalUserInfo (v2.0):
+Set user visibility in windows welcome (login) screen:
+Specify whether the user's account is disabled: 
+```c#
+var user = new LocalUserInfo("userName");
+
+user.Change()
+    .IsVisible(false)
+    .Apply();
 ```
 If `false`, user will be hidden in windows welcome screen. As default, visibility is always set to `true`.  
 If user is not existing, the `InvalidOperationException` will occur.  
