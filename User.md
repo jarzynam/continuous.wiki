@@ -253,6 +253,44 @@ user.Change()
 If `false`, user will be hidden in windows welcome screen. As default, visibility is always set to `true`.  
 If user is not existing, the `InvalidOperationException` will occur.  
 
+# Set Description 
+## IUserShell:
+Set user description:
+```c#
+_userShell.SetUserDescription(userName, "description"); 
+```
+If user is not existing, the `InvalidOperationException` will occur.  
+
+## LocalUserInfo (v2.0):
+Set user description: 
+```c#
+var user = new LocalUserInfo("userName");
+
+user.Change()
+    .Description("description")
+    .Apply();
+```
+If user is not existing, the `InvalidOperationException` will occur.  
+
+# Set FullName 
+## IUserShell:
+Set user full name:
+```c#
+_userShell.SetUserFullName("userName", "user full name");
+```
+If user is not existing, the `InvalidOperationException` will occur.  
+
+## LocalUserInfo (v2.0):
+Change user full name: 
+```c#
+var user = new LocalUserInfo("userName");
+
+user.Change()
+    .FullName("new full name")
+    .Apply();
+```
+If user is not existing, the `InvalidOperationException` will occur.  
+
 # Create local user group
 Create new local group:
 ```c#
