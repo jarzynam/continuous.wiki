@@ -308,9 +308,18 @@ If you try remove non-existing group, the `InvalidOperationException` will occur
 # Get local user group 
 Get existing group: 
 ```c#
-var group = _groupShell.Get(groupName);
+var group = _groupShell.Get("groupName");
 ```
-With this method you can get group `group.Name`, `group.Description` and all user names who are assigned to this group as `group.Members`
+With this method you can get group `group.Name`, `group.Description` and all user names who are assigned to this group as `group.Members`  
+Return `null` if group not exists  
+
+# Get local user group by SID 
+Get existing group by SID property: 
+```c#
+var group = _groupShell.GetBySid("sid");
+```
+With this method you can get group `group.Name`, `group.Description` and all user names who are assigned to this group as `group.Members`  
+Return `null` if group not exists  
 
 # Assign user to local user group
 assign list of users to existing user: 
