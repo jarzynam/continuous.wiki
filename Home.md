@@ -13,7 +13,7 @@ Continuous is set of useful nuget packages making managing some parts of Windows
 
 The main Nuget package is _Continuous.Management_ - it contains all common functionality for the rest of continuous packages. Don't bother to download it separately - it will be installed and extended by the way.
 
-For you, important is _ContinouosManagementFactory_ class for creating core instances for all related packages. 
+The most important is _ContinouosManagementFactory_ class which creates core instances for all related packages. 
 Creating new instance of the factory: 
 ``` C#
 var factory = new ContinuousManagementFactory();
