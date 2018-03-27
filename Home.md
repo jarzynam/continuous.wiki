@@ -6,7 +6,7 @@ Continuous is set of useful nuget packages making managing some parts of Windows
 
 ## Prerequisites
  
-1. Make sure you have powershell 2.0 on your machine
+1. Make sure you have powershell 4.0 on your machine
 2. Invoking some methods, like creating windows service required special permissions from your account. So please not be surprised if some permission-exceptions will occur and make sure your account have all the necessary rights. For local debugging session running your visual studio with administrative privileges will be enough. 
 
 ## How to start
