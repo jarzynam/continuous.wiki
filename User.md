@@ -25,7 +25,7 @@ var user =  new LocalUserCreateModel
 _userShell.Create(user);
 ```
 Leave `Expires = null` if user account should never expire. 
-If you try add user with already existing name, the `InvalidOperationException` will occur. 
+If you try add user with already existing name, the `MethodInvocationException` will occur. 
 
 # Remove user
 ## IUserShell:
@@ -33,7 +33,7 @@ Remove existing user:
 ```c#
 _userShell.Remove(userName);
 ```
-if you try remove non-existing user the `InvalidOperationException` will occur.
+if you try remove non-existing user the `MethodInvocationException` will occur.
 
 ## LocalUserInfo (v2.0):
 Remove existing user:
@@ -41,7 +41,7 @@ Remove existing user:
 var user = new LocalUserInfo("userName");
 user.Remove();
 ```
-if you try to create user instance for non-existing user or remove already removed user the `InvalidOperationException` will occur.
+if you try to create user instance for non-existing user or remove already removed user the `MethodInvocationException` will occur.
 
 # Get user
 ## IUserShell:
@@ -57,7 +57,7 @@ Get existing user:
 ```c#
 var user = new LocalUserInfo("userName");
 ```
-Throws `InvalidOperationException` if user doesn't exists.
+Throws `MethodInvocationException` if user doesn't exists.
 
 # Refresh user
 ## LocalUserInfo (v2.0):
@@ -66,7 +66,7 @@ Refresh properties in current user instance:
 var user = new LocalUserInfo("userName");
 user.Refresh();
 ```
-Throws `InvalidOperationException` if user doesn't exists.
+Throws `MethodInvocationException` if user doesn't exists.
 
 # Get logged in user
 ## IUserShell: 
@@ -111,7 +111,7 @@ securePassword.AppendChar('x');
 
 _shell.ChangePassword("userName", securePassword);
 ```
-If you try change password in non-existing user the `InvalidOperationException` will occur.  
+If you try change password in non-existing user the `MethodInvocationException` will occur.  
 
 ## LocalUserInfo (v2.0):
 Change password in current user:
@@ -127,7 +127,7 @@ user.Change()
     .Password(securePassword)
     .Apply();
 ```
-If you try change password in non-existing user the `InvalidOperationException` will occur.  
+If you try change password in non-existing user the `MethodInvocationException` will occur.  
 
 # Set PasswordRequired
 ## IUserShell:
@@ -136,7 +136,7 @@ Specify whether the password will required at user logon:
 _userShell.SetPasswordRequired(userName, false);
 ```
 User as default has set this value to `true`.   
-If user is not existing, the `InvalidOperationException` will occur.
+If user is not existing, the `MethodInvocationException` will occur.
 
 ## LocalUserInfo (v2.0):
 Specify whether the password will required at user logon:
@@ -147,7 +147,7 @@ user.Change()
     .PasswordRequired(false)
     .Apply();
 ```
-If user is not existing, the `InvalidOperationException` will occur.  
+If user is not existing, the `MethodInvocationException` will occur.  
 
 # Set PasswordCanBeChangedByUser
 ## IUserShell:
@@ -156,7 +156,7 @@ Specify whether user be able to change his password:
 _userShell.SetPasswordCanBeChangedByUser(userName, false);
 ```
 User as default has set this value to `true`.  
-If user is not existing, the `InvalidOperationException` will occur.
+If user is not existing, the `MethodInvocationException` will occur.
 
 ## LocalUserInfo (v2.0):
 Specify wheter the password can be changed by user:  
@@ -167,7 +167,7 @@ user.Change()
     .PasswordCanBeChangedByUser(false)
     .Apply();
 ```
-If user is not existing, the `InvalidOperationException` will occur.
+If user is not existing, the `MethodInvocationException` will occur.
 
 # Set PasswordCanExpire 
 ## IUserShell:
@@ -176,7 +176,7 @@ Specify whether the user's password can expire:
 _userShell.SetPasswordCanExpire(userName, false);
 ```
 User as default has set this value to `true`.  
-If user is not existing, the `InvalidOperationException` will occur.
+If user is not existing, the `MethodInvocationException` will occur.
 
 ## LocalUserInfo (v2.0): 
 Specify wheter the password can expire:
@@ -187,7 +187,7 @@ user.Change()
     .PasswordCanExpire(true)
     .Apply();
 ```
-If user is not existing, the `InvalidOperationException` will occur.  
+If user is not existing, the `MethodInvocationException` will occur.  
 
 # Set PasswordExpired 
 ## IUserShell: 
@@ -196,7 +196,7 @@ Specify whether the user's password is expired:
 _userShell.SetPasswordExpired(userName, true);
 ```
 If true, user will be forced to change the password at next login.  
-If user is not existing, the `InvalidOperationException` will occur.
+If user is not existing, the `MethodInvocationException` will occur.
 
 ## LocalUserInfo (v2.0):
 Specify whether the user's password is expired: 
@@ -208,7 +208,7 @@ user.Change()
     .Apply();
 ```
 If true, user will be forced to change the password at next login.  
-If user is not existing, the `InvalidOperationException` will occur.  
+If user is not existing, the `MethodInvocationException` will occur.  
 
 # Set AccountDisabled
 ## IUserShell: 
@@ -217,7 +217,7 @@ Specify whether the user's account is disabled:
 _userShell.SetAccountDisabled(userName, true);
 ```
 If `true`, the account will be disabled and user will not be able to login.  
-If user is not existing, the `InvalidOperationException` will occur.  
+If user is not existing, the `MethodInvocationException` will occur.  
 
 ## LocalUserInfo (v2.0): 
 Specify whether the user's account is disabled: 
@@ -229,7 +229,7 @@ user.Change()
     .Apply();
 ```
 If `true`, the account will be disabled and user will not be able to login.  
-If user is not existing, the `InvalidOperationException` will occur.  
+If user is not existing, the `MethodInvocationException` will occur.  
 
 # Set UserVisibility 
 ## IUserShell:
@@ -238,7 +238,7 @@ Set user visibility in windows welcome (login) screen:
 _userShell.SetUserVisibility(userName, false); //hide user
 ```
 If `false`, user will be hidden in windows welcome screen. As default, visibility is always set to `true`.  
-If user is not existing, the `InvalidOperationException` will occur.  
+If user is not existing, the `MethodInvocationException` will occur.  
 
 ## LocalUserInfo (v2.0):
 Set user visibility in windows welcome (login) screen:
@@ -251,7 +251,7 @@ user.Change()
     .Apply();
 ```
 If `false`, user will be hidden in windows welcome screen. As default, visibility is always set to `true`.  
-If user is not existing, the `InvalidOperationException` will occur.  
+If user is not existing, the `MethodInvocationException` will occur.  
 
 # Set Description 
 ## IUserShell:
@@ -259,7 +259,7 @@ Set user description:
 ```c#
 _userShell.SetUserDescription(userName, "description"); 
 ```
-If user is not existing, the `InvalidOperationException` will occur.  
+If user is not existing, the `MethodInvocationException` will occur.  
 
 ## LocalUserInfo (v2.0):
 Set user description: 
@@ -270,7 +270,7 @@ user.Change()
     .Description("description")
     .Apply();
 ```
-If user is not existing, the `InvalidOperationException` will occur.  
+If user is not existing, the `MethodInvocationException` will occur.  
 
 # Set FullName 
 ## IUserShell:
@@ -278,7 +278,7 @@ Set user full name:
 ```c#
 _userShell.SetUserFullName("userName", "user full name");
 ```
-If user is not existing, the `InvalidOperationException` will occur.  
+If user is not existing, the `MethodInvocationException` will occur.  
 
 ## LocalUserInfo (v2.0):
 Change user full name: 
@@ -289,21 +289,21 @@ user.Change()
     .FullName("new full name")
     .Apply();
 ```
-If user is not existing, the `InvalidOperationException` will occur.  
+If user is not existing, the `MethodInvocationException` will occur.  
 
 # Create local user group
 Create new local group:
 ```c#
 _groupShell.Create(groupName, groupDescription);
 ```
-If you try add group with already existing name, the `InvalidOperationException` will occur.
+If you try add group with already existing name, the `MethodInvocationException` will occur.
 
 # Remove local user group
 Remove existing group: 
 ```c#
 _groupShell.Remove(groupName);
 ```
-If you try remove non-existing group, the `InvalidOperationException` will occur.
+If you try remove non-existing group, the `MethodInvocationException` will occur.
 
 # Get local user group 
 Get existing group: 
@@ -321,15 +321,25 @@ var group = _groupShell.GetBySid("sid");
 With this method you can get group `group.Name`, `group.Description` and all user names who are assigned to this group as `group.Members.`  
 Return `null` if group not exists.  
 
-# Assign user to local user group
-assign list of users to existing user: 
+# Assign users to local user group
+assign list of users to existing group: 
 ```c#    
 var groupName = "testGroup";
 var users = new List<string> { "User1" };
     
 _groupShell.AssignUsers(groupName, users);
 ```
-If you try assign empty or `null` list of users or provide invalid `groupName`, the `InvalidOperationException` will occur.
+If you try assign empty or `null` list of users or provide invalid `groupName`, the `MethodInvocationException` will occur.
+
+# Assign single user to local user group
+assign single user to existing group: 
+```c#    
+var groupName = "testGroup";
+var user = "User1";
+    
+_groupShell.AssignUser(groupName, user);
+```
+If you try assign not existing user or provide invalid `groupName`, the `MethodInvocationException` will occur.
 
 # Remove users from local group
 remove assigned users from existing group: 
@@ -340,4 +350,15 @@ var users = new List<string> { "User1" };
 _groupShell.RemoveUsers(groupName, users);
 ```
 
-If you try remove empty or `null` user's list or provide invalid `groupName`, the `InvalidOperationException` will occur.
+If you try remove empty or `null` user's list or provide invalid `groupName`, the `MethodInvocationException` will occur.
+
+# Remove user from local group
+remove assigned user from existing group: 
+```c#
+var groupName = "testGroup";
+var user =  "User1";
+    
+_groupShell.RemoveUser(groupName, user);
+```
+
+If you try remove not exiting user or provide invalid `groupName`, the `MethodInvocationException` will occur.
