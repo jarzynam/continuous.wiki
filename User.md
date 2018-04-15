@@ -362,3 +362,14 @@ _groupShell.RemoveUser(groupName, user);
 ```
 
 If you try remove not exiting user or provide invalid `groupName`, the `MethodInvocationException` will occur.
+
+# Get assigned users to group
+Get all user names assigned to specific group:
+```c#
+var groupName = "testGroup";
+List<string> userNames;
+
+userNames = _groupShell.GetMembers(groupName);
+```
+
+If you provide invalid `groupName`, the `MethodInvocationException` will occur. 
