@@ -35,11 +35,24 @@ _userShell.Remove(userName);
 ```
 if you try remove non-existing user the `MethodInvocationException` will occur.
 
+Remove existing user with windows user profile: 
+```c#
+_userShell.Remove(userName, true);
+```
+if you try remove non-existing user the `MethodInvocationException` will occur.
+
+
 ## LocalUserInfo (v2.0):
 Remove existing user:
 ```c#
 var user = new LocalUserInfo("userName");
 user.Remove();
+```
+if you try to create user instance for non-existing user or remove already removed user the `MethodInvocationException` will occur.
+
+Remove existing user with windows user profile: 
+```c#
+user.RemoveWithProfile();
 ```
 if you try to create user instance for non-existing user or remove already removed user the `MethodInvocationException` will occur.
 
